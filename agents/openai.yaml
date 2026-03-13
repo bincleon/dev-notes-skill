@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Notes"
+  short_description: "Manage repo-scoped development notes"
+  default_prompt: "Use $dev-notes to manage the repo-root dev-notes workspace, persist useful development byproducts, and keep notes organized with explicit user confirmation."
