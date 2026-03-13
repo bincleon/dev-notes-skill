@@ -1,0 +1,80 @@
+# Dev Notes Layout
+
+Use this file as the canonical directory contract for the repo-root `dev-notes/` workspace.
+
+## Rules
+
+- Manage exactly one `dev-notes/` directory per repository.
+- Place it at repo root only.
+- Treat `dev-notes/private/` as local-only and ensure the repo `.gitignore` contains `dev-notes/private`.
+- Treat `dev-notes/private/` as free-form beyond the canonical subdirectories. Additional private files and nested directories are allowed.
+- Never store secrets or sensitive information anywhere in `dev-notes/`, including under `private/`.
+- Keep the system lightweight and free-form. The directories define intent, not rigid document templates.
+
+## Canonical Structure
+
+```text
+dev-notes/
+├── plans/
+├── research/
+├── adrds/
+├── issues/
+├── concepts/
+└── private/
+    ├── concepts/
+    └── wip/
+```
+
+## Directory Purpose
+
+### `plans/`
+
+- Store implementation approaches, rollout ideas, migration outlines, and other cross-session planning artifacts.
+
+### `research/`
+
+- Store distilled findings, comparisons, summaries, and conclusions from repo-related investigation.
+
+### `adrds/`
+
+- Store draft architectural decision records before promotion into formal project documentation.
+
+### `issues/`
+
+- Store notes about repo-related blockers, recurring problems, local setup pain, strange behavior, and known pitfalls.
+
+### `concepts/`
+
+- Store public brainstorming material that is worth keeping visible to other contributors.
+
+### `private/concepts/`
+
+- Store brainstorming material that is still tentative, personal, or not yet ready to make public.
+- Default fresh concepts here unless the developer explicitly wants them public.
+
+### `private/wip/`
+
+- Store private work-in-progress state that helps a developer resume work after leaving mid-session.
+- Keep a `current.md` file with `YYYY-MM-DD-HH-MM` timestamped high-level summaries of current focus.
+- Store end-of-session snapshots as `eos-YYYY-MM-DD-HH-MM.md`.
+- Treat old WIP files as cleanup candidates during maintenance, but only remove them after asking the user.
+
+### Other `private/` content
+
+- Allow any additional private files and subdirectories the developer wants.
+- Use them for local-only scratch material that does not belong in the public structure.
+- Do not require these extra private paths to follow a fixed schema.
+
+## Privacy and Sharing
+
+- Public directories should stay broadly shareable within the repo context.
+- When public vs private scope is unclear, ask the user.
+- If ambiguity remains after asking, prefer private.
+
+## Naming
+
+- Use lowercase-only kebab-case for filenames throughout `dev-notes/`.
+- Make filenames explicit about the note topic instead of relying on vague names.
+- Use `YYYY-MM-DD-HH-MM` when a timestamp is part of a filename or note entry.
+- Treat `current.md` and `eos-YYYY-MM-DD-HH-MM.md` as the canonical `private/wip/` filename exceptions.
+- Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.

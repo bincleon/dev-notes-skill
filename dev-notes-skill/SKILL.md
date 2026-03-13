@@ -1,0 +1,116 @@
+---
+name: dev-notes
+description: Manage a single repo-root dev-notes workspace that captures and maintains development byproducts with minimal user overhead. Use when Codex needs to bootstrap or maintain dev-notes/, persist planning documents, research summaries, developer notes or todos, brainstorming concepts, ADR draft candidates, or end-of-session work-in-progress notes, or when Codex should read existing dev-notes to recover project context across sessions. Use only for the canonical repo-root dev-notes directory and require explicit user confirmation before every file creation, modification, move, or deletion.
+---
+
+# Dev Notes
+
+## Version
+
+Installed skill version: `v1.0.0`
+
+## Overview
+
+Use this skill to keep repo-scoped development notes organized, lightweight, and recoverable across work sessions. Minimize the developer's note-management overhead while preserving a single source of truth under the repo-root `dev-notes/` directory.
+
+## Core Rules
+
+- Treat `dev-notes/` at repo root as the only valid managed workspace.
+- Never create, modify, move, or delete a file without explicit user confirmation for that file.
+- Never store secrets or sensitive information, even if the user asks.
+- Never turn `dev-notes/` into a rigid task tracker. Preserve lightweight, organic notes.
+- Treat `dev-notes/private/` as free-form beyond the canonical `private/concepts/` and `private/wip/` directories. Allow additional private files and subdirectories when the developer wants them.
+- When privacy is unclear, ask whether content should be public or private. If the scope is still blurry, prefer private.
+- Read [references/deno-runtime.md](references/deno-runtime.md) before running helper scripts.
+- Read [references/dev-notes-layout.md](references/dev-notes-layout.md) before bootstrapping the directory, choosing a destination, or checking whether the structure is valid.
+- Read [references/persistence-workflows.md](references/persistence-workflows.md) before saving session notes, handling concepts, or doing maintenance and cleanup work.
+- Read [references/adr-workflow.md](references/adr-workflow.md) before drafting an ADR or deciding whether a decision merits one.
+
+## Operating Flow
+
+### 1. Reuse Existing Context
+
+- Inspect `dev-notes/` before recreating research, plans, concepts, or rationale that may already exist.
+- Prefer continuing or updating existing notes over creating near-duplicate files.
+- Surface relevant existing notes early when they can help the current development task.
+
+### 2. Bootstrap Only When Needed
+
+- Check the Deno runtime first with `sh deno-scripts/check_deno.sh`.
+- If browsing is available, verify the latest official Deno release first and then run `sh deno-scripts/check_deno.sh --expected-version <latest-official-version>`.
+- If Deno is missing or outdated, offer installation or upgrade only after checking the latest official Deno release and install guidance from the sources listed in `references/deno-runtime.md`.
+- If `dev-notes/` does not exist, propose bootstrapping the canonical structure first.
+- Preview bootstrap actions with `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root> deno-scripts/bootstrap_dev_notes.ts --repo-root <repo-root>`.
+- Apply bootstrap actions only after the user confirms the affected paths.
+- Use `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root> --allow-write=<repo-root>/dev-notes,<repo-root>/.gitignore deno-scripts/bootstrap_dev_notes.ts --repo-root <repo-root> --apply --allow <relative-path>` with one `--allow` per confirmed path.
+
+### 3. Persist Byproducts Deliberately
+
+- Persist planning output under `plans/`.
+- Persist research findings, summaries, and investigation outcomes under `research/`.
+- Persist draft ADR material under `adrds/` after architectural decisions are made or when a decision should be captured for later formalization.
+- Persist recurring blockers, setup pain, strange repo behavior, and development pitfalls under `issues/`.
+- Persist early-stage ideas under `concepts/` or `private/concepts/` depending on visibility.
+- Persist private session state under `private/wip/`.
+- Allow other private notes and private subdirectories when the user wants a local-only place that does not fit the public structure.
+- If the correct destination is ambiguous, ask before writing.
+
+### 4. Handle Session Continuity
+
+- When work starts or a new focus emerges, propose updating `dev-notes/private/wip/current.md` with a `YYYY-MM-DD-HH-MM` timestamp and a short summary of current work.
+- When the user ends a work session, propose creating `dev-notes/private/wip/eos-YYYY-MM-DD-HH-MM.md` and updating `current.md` in the same pass.
+- Treat `private/wip/` as the recovery point for unfinished work, not as a permanent archive.
+
+### 5. Draft ADRs Deliberately
+
+- When planning or implementation surfaces a non-trivial architectural decision, ask the developer whether it warrants a draft ADR.
+- Do not create ADR drafts automatically. The developer decides whether to record them.
+- Use `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root>,<skill-root> deno-scripts/create_adr_draft.ts --repo-root <repo-root> --title <title>` to preview the proposed ADR filename and template content.
+- After the developer confirms the exact file, create it with `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root>,<skill-root> --allow-write=<repo-root>/dev-notes/adrds deno-scripts/create_adr_draft.ts --repo-root <repo-root> --title <title> --apply --allow dev-notes/adrds/<filename>`.
+- Keep ADR drafts in `dev-notes/adrds/` with the filename pattern `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md`.
+
+### 6. Maintain the Workspace
+
+- Audit the structure before cleanup or reorganization work with `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root> deno-scripts/audit_dev_notes.ts --repo-root <repo-root>`.
+- Propose moves, deletions, renames, and consolidations before making them.
+- Require explicit confirmation for every file that will be changed, moved, created, or deleted.
+- During maintenance, consider whether old `private/wip/eos-*.md` files should be removed after the user confirms they are no longer useful.
+- During maintenance, consider whether private concepts should be removed, retained, or promoted to public concepts only after asking the user.
+- Do not treat extra files or subdirectories under `private/` as structural violations just because they are outside the canonical private subdirectories.
+
+## Confirmation Protocol
+
+- Before any write, show the exact target path and the intended action.
+- For content edits, one confirmation may cover multiple changes to the same file within the same pass.
+- If the file will be changed again later, ask again.
+- For maintenance work, separate analysis from execution: inspect first, then ask, then act.
+- If the user rejects a proposed write, do not create a fallback file without asking.
+
+## Naming and Scope Guidance
+
+- Use lowercase-only kebab-case for filenames.
+- Use explicit filenames that make the note's topic obvious.
+- When a timestamp is part of a filename or note entry, use `YYYY-MM-DD-HH-MM`.
+- Reserve `current.md` for the current private WIP checkpoint and `eos-YYYY-MM-DD-HH-MM.md` for end-of-session WIP snapshots.
+- Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.
+- Prefer stable notes that accumulate useful context over disposable one-off dumps, except in `private/wip/` where short-lived WIP files are expected.
+- Avoid inventing heavy templates unless the user asks for stricter structure.
+- Keep public notes shareable and non-sensitive.
+
+## Resources
+
+- `deno-scripts/check_deno.sh`: Check whether Deno is installed and optionally compare it to the currently verified official release.
+- `deno-scripts/bootstrap_dev_notes.ts`: Preview or apply canonical repo-root `dev-notes/` bootstrap actions with explicit Deno permissions and per-path allow lists.
+- `deno-scripts/audit_dev_notes.ts`: Inspect an existing `dev-notes/` workspace and report missing structure, suspicious paths, and naming issues without modifying anything.
+- `deno-scripts/create_adr_draft.ts`: Preview or create ADR drafts with sequential numbering, explicit kebab-case titles, and timestamped filenames.
+- `references/deno-runtime.md`: Deno runtime requirements, official install sources, and permission expectations for the helper scripts.
+- `references/dev-notes-layout.md`: Canonical directory contract, privacy rules, and `private/wip/` conventions.
+- `references/persistence-workflows.md`: Practical save, maintenance, and session-continuity rules.
+- `references/adr-workflow.md`: Skill-specific ADR rules for prompting, naming, and draft creation.
+- `references/adr-template.md`: Draft ADR template used by the helper script.
+
+## Troubleshooting
+
+- If `dev-notes/` appears in multiple locations, manage only the repo-root copy and tell the user about the mismatch.
+- If bootstrap or maintenance would touch many files, break the work into reviewable chunks and confirm each affected file before changing it.
+- If a note belongs to both public and private scopes, ask the user which version should exist rather than splitting it automatically.
