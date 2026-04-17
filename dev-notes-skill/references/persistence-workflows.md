@@ -22,8 +22,14 @@ Use this file for detailed handling rules once the skill has already triggered.
 
 ## Session Continuity
 
+- Before inspecting, matching, or proposing any task-specific wip dir, call `deno-scripts/get_current_timestamp.ts` and use its UTC output as the only time reference.
+- When current work changes meaningfully, decide whether a task-specific wip dir under `private/wip/YYYY-MM-DD-slug/` would materially help session recovery.
+- Suggest using a wip dir when the task is multi-phase, complex, or crash-sensitive, but do not make wip dir usage automatic for trivial work.
+- If a matching task-specific wip dir already clearly exists, reuse it.
+- If multiple existing wip dirs could match, ask which one to use.
+- If no match exists and a wip dir would help, propose the exact new path and wait for confirmation before creating it.
 - When current work changes meaningfully, propose updating `private/wip/current.md`.
-- Prefix each entry with a `YYYY-MM-DD-HH-MM` timestamp.
+- Prefix each entry with a UTC `YYYY-MM-DD-HH-MM` timestamp.
 - Keep entries high-level and resume-oriented: current focus, important context, notable next step.
 - When the user ends a session, propose:
   - updating `private/wip/current.md`
@@ -56,7 +62,8 @@ Use this file for detailed handling rules once the skill has already triggered.
 
 - Use lowercase-only kebab-case for filenames.
 - Make filenames explicit about the note subject.
-- Use `YYYY-MM-DD-HH-MM` when a timestamp is embedded in a filename or note entry.
+- Use UTC `YYYY-MM-DD-HH-MM` when a timestamp is embedded in a filename or note entry.
+- Use `YYYY-MM-DD-slug` for task-specific wip dir names.
 - Use `current.md` for the active private WIP checkpoint.
 - Use `eos-YYYY-MM-DD-HH-MM.md` for end-of-session WIP snapshots.
 - Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.

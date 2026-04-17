@@ -20,6 +20,7 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - Never store secrets or sensitive information, even if the user asks.
 - Never turn `dev-notes/` into a rigid task tracker. Preserve lightweight, organic notes.
 - Treat `dev-notes/private/` as free-form beyond the canonical `private/concepts/` and `private/wip/` directories. Allow additional private files and subdirectories when the developer wants them.
+- Treat `wip dir` and `wip dirs` in user language as referring to task-specific subdirectories under `dev-notes/private/wip/`.
 - When privacy is unclear, ask whether content should be public or private. If the scope is still blurry, prefer private.
 - Read [references/deno-runtime.md](references/deno-runtime.md) before running helper scripts.
 - Read [references/dev-notes-layout.md](references/dev-notes-layout.md) before bootstrapping the directory, choosing a destination, or checking whether the structure is valid.
@@ -57,7 +58,15 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 
 ### 4. Handle Session Continuity
 
-- When work starts or a new focus emerges, propose updating `dev-notes/private/wip/current.md` with a `YYYY-MM-DD-HH-MM` timestamp and a short summary of current work.
+- Before inspecting, matching, or proposing any wip dir, call `deno run --config deno-scripts/deno.json --no-prompt deno-scripts/get_current_timestamp.ts` and use its UTC output as the only time reference.
+- When work starts or a new focus emerges, decide whether a task-specific wip dir would materially help with multi-phase, complex, or crash-sensitive work. Do not push wip dir usage for trivial tasks.
+- If a wip dir would help, inspect `dev-notes/private/wip/` for an obvious matching task directory before proposing a new one.
+- If no obvious match exists, propose a new wip dir under `dev-notes/private/wip/YYYY-MM-DD-slug/`, where `YYYY-MM-DD` comes from the UTC timestamp helper and `slug` is a short kebab-case task description.
+- If multiple existing wip dirs could match, ask the developer which one to use.
+- Create a new wip dir only after proposing the exact path and receiving explicit confirmation for that directory.
+- When a wip dir is active, treat phrases like `make a wip dir for this`, `put it in the wip dir`, or similar lowercase wording as referring to that task-specific directory.
+- Continue using `dev-notes/private/wip/current.md` as the repo-level recovery pointer unless the developer asks for a different pattern.
+- When work starts or a new focus emerges, propose updating `dev-notes/private/wip/current.md` with a UTC `YYYY-MM-DD-HH-MM` timestamp and a short summary of current work.
 - When the user ends a work session, propose creating `dev-notes/private/wip/eos-YYYY-MM-DD-HH-MM.md` and updating `current.md` in the same pass.
 - Treat `private/wip/` as the recovery point for unfinished work, not as a permanent archive.
 
@@ -90,8 +99,9 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 
 - Use lowercase-only kebab-case for filenames.
 - Use explicit filenames that make the note's topic obvious.
-- When a timestamp is part of a filename or note entry, use `YYYY-MM-DD-HH-MM`.
+- When a timestamp is part of a filename or note entry, use UTC `YYYY-MM-DD-HH-MM`.
 - Reserve `current.md` for the current private WIP checkpoint and `eos-YYYY-MM-DD-HH-MM.md` for end-of-session WIP snapshots.
+- Use `YYYY-MM-DD-slug/` for task-specific wip dirs under `dev-notes/private/wip/`.
 - Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.
 - Prefer stable notes that accumulate useful context over disposable one-off dumps, except in `private/wip/` where short-lived WIP files are expected.
 - Avoid inventing heavy templates unless the user asks for stricter structure.
@@ -103,6 +113,7 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - `deno-scripts/bootstrap_dev_notes.ts`: Preview or apply canonical repo-root `dev-notes/` bootstrap actions with explicit Deno permissions and per-path allow lists.
 - `deno-scripts/audit_dev_notes.ts`: Inspect an existing `dev-notes/` workspace and report missing structure, suspicious paths, and naming issues without modifying anything.
 - `deno-scripts/create_adr_draft.ts`: Preview or create ADR drafts with sequential numbering, explicit kebab-case titles, and timestamped filenames.
+- `deno-scripts/get_current_timestamp.ts`: Return the current UTC timestamp and UTC date for reliable wip dir and note timestamping workflows.
 - `references/deno-runtime.md`: Deno runtime requirements, official install sources, and permission expectations for the helper scripts.
 - `references/dev-notes-layout.md`: Canonical directory contract, privacy rules, and `private/wip/` conventions.
 - `references/persistence-workflows.md`: Practical save, maintenance, and session-continuity rules.
