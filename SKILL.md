@@ -1,6 +1,6 @@
 ---
 name: dev-notes
-description: Manage a single repo-root dev-notes workspace that captures and maintains development byproducts with minimal user overhead. Use when Codex needs to bootstrap or maintain dev-notes/, persist planning documents, research summaries, developer notes or todos, brainstorming concepts, thinkballs, ADR draft candidates, or end-of-session work-in-progress notes, or when Codex should read existing dev-notes to recover project context across sessions. Use only for the canonical repo-root dev-notes directory and require explicit user confirmation before every file creation, modification, move, or deletion.
+description: Manage a single repo-root dev-notes workspace that captures and maintains development byproducts with minimal user overhead. Trigger this skill when the user mentions dev-notes, dev note(s), public/private dev note(s), wip, wips, wip dir(s), thinkball(s), concepts, private concepts, or public concepts; then load only the relevant reference docs before acting. Use when Codex needs to bootstrap or maintain dev-notes/, persist planning documents, research summaries, developer notes or todos, brainstorming concepts, thinkballs, ADR draft candidates, or end-of-session work-in-progress notes, or when Codex should read existing dev-notes to recover project context across sessions. Use only for the canonical repo-root dev-notes directory and require explicit user confirmation before every file creation, modification, move, or deletion.
 ---
 
 # Dev Notes
@@ -28,6 +28,15 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - Read [references/persistence-workflows.md](references/persistence-workflows.md) before saving session notes, handling concepts, or doing maintenance and cleanup work.
 - Read [references/thinkballs.md](references/thinkballs.md) before creating or updating a thinkball.
 - Read [references/adr-workflow.md](references/adr-workflow.md) before drafting an ADR or deciding whether a decision merits one.
+
+## Trigger Language
+
+- Treat `dev-notes`, `dev note`, `dev notes`, `private dev note`, `private dev notes`, `public dev note`, and `public dev notes` as explicit triggers for this skill.
+- Treat `wip`, `wips`, `wip dir`, and `wip dirs` as explicit triggers for the wip-dir workflow. Read `references/dev-notes-layout.md` and `references/persistence-workflows.md` before acting.
+- Treat `thinkball` and `thinkballs` as explicit triggers for thinkball handling. Read `references/thinkballs.md` before acting.
+- Treat `concept`, `concepts`, `private concepts`, and `public concepts` as explicit triggers for concept-placement decisions. Read `references/dev-notes-layout.md` and `references/persistence-workflows.md` before acting.
+- When one of these trigger terms appears, do not make assumptions from generic language alone. Read the relevant reference doc or docs first, then act.
+- If the request is still ambiguous after reading the relevant reference doc or docs, ask the developer instead of guessing.
 
 ## Operating Flow
 
