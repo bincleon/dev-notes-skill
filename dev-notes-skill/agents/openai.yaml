@@ -1,4 +1,4 @@
 interface:
   display_name: "Dev Notes"
-  short_description: "Manage repo-scoped development notes"
-  default_prompt: "Use $dev-notes to manage the repo-root dev-notes workspace, persist useful development byproducts, and keep notes organized with explicit user confirmation."
+  short_description: "Manage dev-notes, wip dirs, thinkballs, and concepts"
+  default_prompt: "Use $dev-notes when the user mentions dev-notes, dev note(s), public/private dev note(s), wip, wips, wip dir(s), thinkball(s), concepts, private concepts, or public concepts. Manage the canonical repo-root dev-notes workspace, load the relevant reference docs before acting, and require explicit user confirmation before any file create, modify, move, or delete."
