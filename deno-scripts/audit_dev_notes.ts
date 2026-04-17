@@ -12,6 +12,7 @@ const EXPECTED_TOP_LEVEL = new Set([
 
 const EXPECTED_PRIVATE = new Set(["concepts", "wip"]);
 const KEBAB_FILE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+$/;
+const THINKBALL_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.think\.md$/;
 const WIP_EOS_PATTERN = /^eos-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}\.md$/;
 const WIP_TASK_DIR_PATTERN = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ADR_PATTERN =
@@ -50,6 +51,7 @@ function printLine(kind: string, detail: string) {
 
 function isValidFilename(name: string) {
   return name === "current.md" || WIP_EOS_PATTERN.test(name) ||
+    THINKBALL_PATTERN.test(name) ||
     KEBAB_FILE_PATTERN.test(name);
 }
 

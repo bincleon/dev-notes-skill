@@ -46,11 +46,13 @@ dev-notes/
 ### `concepts/`
 
 - Store public brainstorming material that is worth keeping visible to other contributors.
+- Public thinkballs are also allowed here when the developer explicitly wants the ideation artifact to be shareable.
 
 ### `private/concepts/`
 
 - Store brainstorming material that is still tentative, personal, or not yet ready to make public.
 - Default fresh concepts here unless the developer explicitly wants them public.
+- Default conceptual thinkballs here unless the developer explicitly wants them public or wants them somewhere else under `dev-notes/`.
 
 ### `private/wip/`
 
@@ -58,6 +60,8 @@ dev-notes/
 - Keep a `current.md` file with UTC `YYYY-MM-DD-HH-MM` timestamped high-level summaries of current focus.
 - Store end-of-session snapshots as `eos-YYYY-MM-DD-HH-MM.md`.
 - Allow task-specific wip dirs under `private/wip/YYYY-MM-DD-slug/` for multi-phase, complex, or crash-sensitive work.
+- Thinkballs often fit naturally inside the active task-specific wip dir, but they are not restricted to it.
+- For conceptual subjects not tied to the current task, `private/concepts/` is usually a better default than a wip dir.
 - Treat `wip dir` and `wip dirs` in user language as referring to these task-specific subdirectories.
 - Resolve the current time for wip dir workflows with `deno-scripts/get_current_timestamp.ts` and use its UTC output instead of model-inferred time.
 - Reuse an obvious matching wip dir when possible instead of creating a duplicate.
@@ -81,6 +85,7 @@ dev-notes/
 - Use lowercase-only kebab-case for filenames throughout `dev-notes/`.
 - Make filenames explicit about the note topic instead of relying on vague names.
 - Use UTC `YYYY-MM-DD-HH-MM` when a timestamp is part of a filename or note entry.
+- Use `topic.think.md` for thinkballs anywhere under `dev-notes/`.
 - Use `YYYY-MM-DD-slug` for task-specific wip dir names.
 - Treat `current.md` and `eos-YYYY-MM-DD-HH-MM.md` as the canonical `private/wip/` filename exceptions.
 - Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.
