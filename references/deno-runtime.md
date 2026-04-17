@@ -27,3 +27,4 @@ Use this file for Deno runtime expectations and installation guidance for this s
 - `bootstrap_dev_notes.ts` needs write access to `<repo-root>/dev-notes` and `<repo-root>/.gitignore`.
 - `audit_dev_notes.ts` only needs read access to `<repo-root>/dev-notes` and `<repo-root>/.gitignore`.
 - `create_adr_draft.ts` needs read access to `<repo-root>/dev-notes` and the skill directory, plus write access to `<repo-root>/dev-notes/adrds`.
+- `get_current_timestamp.ts` does not read or write project files and returns the current UTC timestamp and UTC date for note workflows.

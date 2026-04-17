@@ -13,7 +13,9 @@ const EXPECTED_TOP_LEVEL = new Set([
 const EXPECTED_PRIVATE = new Set(["concepts", "wip"]);
 const KEBAB_FILE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+$/;
 const WIP_EOS_PATTERN = /^eos-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}\.md$/;
-const ADR_PATTERN = /^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}\.md$/;
+const WIP_TASK_DIR_PATTERN = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ADR_PATTERN =
+  /^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}\.md$/;
 
 function parseArgs(args: string[]) {
   let repoRoot = "";
@@ -47,7 +49,8 @@ function printLine(kind: string, detail: string) {
 }
 
 function isValidFilename(name: string) {
-  return name === "current.md" || WIP_EOS_PATTERN.test(name) || KEBAB_FILE_PATTERN.test(name);
+  return name === "current.md" || WIP_EOS_PATTERN.test(name) ||
+    KEBAB_FILE_PATTERN.test(name);
 }
 
 async function listDir(path: string) {
@@ -64,6 +67,15 @@ async function auditFilenames(path: string, prefix: string): Promise<void> {
     const relPath = `${prefix}/${entry.name}`;
     const fullPath = `${path}/${entry.name}`;
     if (entry.isDirectory) {
+      if (
+        prefix === "dev-notes/private/wip" &&
+        !WIP_TASK_DIR_PATTERN.test(entry.name)
+      ) {
+        printLine(
+          "NOTICE",
+          `wip dir should match YYYY-MM-DD-slug or use canonical filenames like current.md at root: ${relPath}`,
+        );
+      }
       await auditFilenames(fullPath, relPath);
       continue;
     }
@@ -77,7 +89,10 @@ async function auditFilenames(path: string, prefix: string): Promise<void> {
       continue;
     }
     if (!isValidFilename(entry.name)) {
-      printLine("NOTICE", `filename should be lowercase kebab-case: ${relPath}`);
+      printLine(
+        "NOTICE",
+        `filename should be lowercase kebab-case: ${relPath}`,
+      );
     }
   }
 }

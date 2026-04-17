@@ -55,8 +55,13 @@ dev-notes/
 ### `private/wip/`
 
 - Store private work-in-progress state that helps a developer resume work after leaving mid-session.
-- Keep a `current.md` file with `YYYY-MM-DD-HH-MM` timestamped high-level summaries of current focus.
+- Keep a `current.md` file with UTC `YYYY-MM-DD-HH-MM` timestamped high-level summaries of current focus.
 - Store end-of-session snapshots as `eos-YYYY-MM-DD-HH-MM.md`.
+- Allow task-specific wip dirs under `private/wip/YYYY-MM-DD-slug/` for multi-phase, complex, or crash-sensitive work.
+- Treat `wip dir` and `wip dirs` in user language as referring to these task-specific subdirectories.
+- Resolve the current time for wip dir workflows with `deno-scripts/get_current_timestamp.ts` and use its UTC output instead of model-inferred time.
+- Reuse an obvious matching wip dir when possible instead of creating a duplicate.
+- Create a new task-specific wip dir only after proposing the exact path and receiving explicit user confirmation.
 - Treat old WIP files as cleanup candidates during maintenance, but only remove them after asking the user.
 
 ### Other `private/` content
@@ -75,6 +80,7 @@ dev-notes/
 
 - Use lowercase-only kebab-case for filenames throughout `dev-notes/`.
 - Make filenames explicit about the note topic instead of relying on vague names.
-- Use `YYYY-MM-DD-HH-MM` when a timestamp is part of a filename or note entry.
+- Use UTC `YYYY-MM-DD-HH-MM` when a timestamp is part of a filename or note entry.
+- Use `YYYY-MM-DD-slug` for task-specific wip dir names.
 - Treat `current.md` and `eos-YYYY-MM-DD-HH-MM.md` as the canonical `private/wip/` filename exceptions.
 - Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.

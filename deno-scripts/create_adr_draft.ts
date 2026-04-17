@@ -1,7 +1,10 @@
 /// <reference lib="deno.ns" />
 /// <reference lib="deno.window" />
 
-const ADR_NAME_PATTERN = /^(?<number>\d{4})-.*-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}\.md$/;
+import { formatUtcTimestamp } from "./get_current_timestamp.ts";
+
+const ADR_NAME_PATTERN =
+  /^(?<number>\d{4})-.*-\d{4}-\d{2}-\d{2}-\d{2}-\d{2}\.md$/;
 const TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}-\d{2}-\d{2}$/;
 
 function parseArgs(args: string[]) {
@@ -51,18 +54,9 @@ function slugify(value: string) {
   return slug;
 }
 
-function formatTimestamp(date: Date) {
-  const year = String(date.getUTCFullYear());
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const hour = String(date.getUTCHours()).padStart(2, "0");
-  const minute = String(date.getUTCMinutes()).padStart(2, "0");
-  return `${year}-${month}-${day}-${hour}-${minute}`;
-}
-
 function parseTimestamp(raw: string) {
   if (!raw) {
-    return formatTimestamp(new Date());
+    return formatUtcTimestamp(new Date());
   }
   if (!TIMESTAMP_PATTERN.test(raw)) {
     throw new Error(`invalid --timestamp value: ${raw}`);
@@ -116,9 +110,15 @@ if (import.meta.main) {
     const resolvedTimestamp = parseTimestamp(timestamp);
     const adrDir = `${repoRoot}/dev-notes/adrds`;
     const number = await nextAdrNumber(adrDir);
-    const filename = `${String(number).padStart(4, "0")}-${slugify(title)}-${resolvedTimestamp}.md`;
+    const filename = `${String(number).padStart(4, "0")}-${
+      slugify(title)
+    }-${resolvedTimestamp}.md`;
     const relativePath = `dev-notes/adrds/${filename}`;
-    const content = await renderContent(number, title, resolvedTimestamp.slice(0, 10));
+    const content = await renderContent(
+      number,
+      title,
+      resolvedTimestamp.slice(0, 10),
+    );
 
     console.log(`PATH ${relativePath}`);
     console.log("---");
