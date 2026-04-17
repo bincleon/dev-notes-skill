@@ -17,6 +17,10 @@ Use this file for detailed handling rules once the skill has already triggered.
 - Save draft ADR material in `adrds/`.
 - Save blockers and recurring development pain in `issues/`.
 - Save early ideas in `concepts/` or `private/concepts/`.
+- Save thinkballs as `*.think.md` anywhere under `dev-notes/`.
+- Use the active wip dir for task-specific thinkballs when there is a relevant current work area.
+- If there is no relevant wip dir, or the subject is more conceptual, default to `private/concepts/`.
+- Use `concepts/` only when the developer clearly wants the thinkball to be public/shareable.
 - Save work-resumption material in `private/wip/`.
 - Save other local-only notes anywhere under `private/` when the developer wants a custom private location.
 
@@ -44,6 +48,18 @@ Use this file for detailed handling rules once the skill has already triggered.
 - Record the decision, rationale, constraints, alternatives considered, and open questions if known.
 - Keep ADR material in draft form unless the user asks for formal promotion elsewhere.
 
+## Thinkball Handling
+
+- Use thinkballs for ideation, debate, clarification, and pre-planning rather than as final artifacts.
+- Create thinkballs from raw input, then structure them for ongoing iteration.
+- Use the canonical suffix `*.think.md`.
+- Prefer the active wip dir for task-specific thinkballs.
+- If there is no relevant wip dir, or the subject is more conceptual, default to `private/concepts/`.
+- Use `concepts/` only when the developer clearly wants the thinkball to be public/shareable.
+- Update thinkballs regularly during the conversation so open questions, settled points, and deferred items stay current.
+- If several subjects are being discussed, ask the developer whether to keep one thinkball or split into many.
+- Do not assume a thinkball must become a plan or final document.
+
 ## Maintenance Workflow
 
 1. Inspect the workspace before making changes.
@@ -63,6 +79,7 @@ Use this file for detailed handling rules once the skill has already triggered.
 - Use lowercase-only kebab-case for filenames.
 - Make filenames explicit about the note subject.
 - Use UTC `YYYY-MM-DD-HH-MM` when a timestamp is embedded in a filename or note entry.
+- Use `topic.think.md` for thinkballs.
 - Use `YYYY-MM-DD-slug` for task-specific wip dir names.
 - Use `current.md` for the active private WIP checkpoint.
 - Use `eos-YYYY-MM-DD-HH-MM.md` for end-of-session WIP snapshots.

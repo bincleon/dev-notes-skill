@@ -1,6 +1,6 @@
 ---
 name: dev-notes
-description: Manage a single repo-root dev-notes workspace that captures and maintains development byproducts with minimal user overhead. Use when Codex needs to bootstrap or maintain dev-notes/, persist planning documents, research summaries, developer notes or todos, brainstorming concepts, ADR draft candidates, or end-of-session work-in-progress notes, or when Codex should read existing dev-notes to recover project context across sessions. Use only for the canonical repo-root dev-notes directory and require explicit user confirmation before every file creation, modification, move, or deletion.
+description: Manage a single repo-root dev-notes workspace that captures and maintains development byproducts with minimal user overhead. Use when Codex needs to bootstrap or maintain dev-notes/, persist planning documents, research summaries, developer notes or todos, brainstorming concepts, thinkballs, ADR draft candidates, or end-of-session work-in-progress notes, or when Codex should read existing dev-notes to recover project context across sessions. Use only for the canonical repo-root dev-notes directory and require explicit user confirmation before every file creation, modification, move, or deletion.
 ---
 
 # Dev Notes
@@ -21,10 +21,12 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - Never turn `dev-notes/` into a rigid task tracker. Preserve lightweight, organic notes.
 - Treat `dev-notes/private/` as free-form beyond the canonical `private/concepts/` and `private/wip/` directories. Allow additional private files and subdirectories when the developer wants them.
 - Treat `wip dir` and `wip dirs` in user language as referring to task-specific subdirectories under `dev-notes/private/wip/`.
+- Treat `thinkball` and `thinkballs` as temporary ideation files with the canonical suffix `*.think.md`.
 - When privacy is unclear, ask whether content should be public or private. If the scope is still blurry, prefer private.
 - Read [references/deno-runtime.md](references/deno-runtime.md) before running helper scripts.
 - Read [references/dev-notes-layout.md](references/dev-notes-layout.md) before bootstrapping the directory, choosing a destination, or checking whether the structure is valid.
 - Read [references/persistence-workflows.md](references/persistence-workflows.md) before saving session notes, handling concepts, or doing maintenance and cleanup work.
+- Read [references/thinkballs.md](references/thinkballs.md) before creating or updating a thinkball.
 - Read [references/adr-workflow.md](references/adr-workflow.md) before drafting an ADR or deciding whether a decision merits one.
 
 ## Operating Flow
@@ -52,6 +54,7 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - Persist draft ADR material under `adrds/` after architectural decisions are made or when a decision should be captured for later formalization.
 - Persist recurring blockers, setup pain, strange repo behavior, and development pitfalls under `issues/`.
 - Persist early-stage ideas under `concepts/` or `private/concepts/` depending on visibility.
+- Persist iterative ideation and pre-planning work in `*.think.md` files, typically inside the active wip dir for task-specific work, or under `private/concepts/` for more conceptual subjects unless the developer wants another location under `dev-notes/`.
 - Persist private session state under `private/wip/`.
 - Allow other private notes and private subdirectories when the user wants a local-only place that does not fit the public structure.
 - If the correct destination is ambiguous, ask before writing.
@@ -70,7 +73,21 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - When the user ends a work session, propose creating `dev-notes/private/wip/eos-YYYY-MM-DD-HH-MM.md` and updating `current.md` in the same pass.
 - Treat `private/wip/` as the recovery point for unfinished work, not as a permanent archive.
 
-### 5. Draft ADRs Deliberately
+### 5. Use Thinkballs Deliberately
+
+- Suggest a thinkball when the developer is dumping raw ideas, brainstorming, iterating on open questions, or doing pre-planning that would benefit from crash-safe persistence.
+- Create thinkballs from raw dumps, then immediately structure them without hijacking the conversation.
+- Use the canonical filename suffix `*.think.md`.
+- Allow thinkballs anywhere under `dev-notes/`.
+- Prefer the active wip dir for task-specific thinkballs.
+- If there is no relevant wip dir, or the subject is more conceptual than task-specific, prefer `private/concepts/` by default.
+- Use `concepts/` only when the developer clearly wants the thinkball to be public/shareable.
+- If the conversation touches multiple subjects and separate thinkballs may help, ask the developer whether to use one thinkball or many.
+- Keep thinkballs relevant to the current conversation by updating them regularly during ideation. Do not wait until the end.
+- Do not require a thinkball to produce a plan or final document. The developer decides what happens next.
+- Treat thinkballs as temporary working files that may remain in place, be revisited later, be moved, or be deleted only after the developer confirms.
+
+### 6. Draft ADRs Deliberately
 
 - When planning or implementation surfaces a non-trivial architectural decision, ask the developer whether it warrants a draft ADR.
 - Do not create ADR drafts automatically. The developer decides whether to record them.
@@ -78,7 +95,7 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - After the developer confirms the exact file, create it with `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root>,<skill-root> --allow-write=<repo-root>/dev-notes/adrds deno-scripts/create_adr_draft.ts --repo-root <repo-root> --title <title> --apply --allow dev-notes/adrds/<filename>`.
 - Keep ADR drafts in `dev-notes/adrds/` with the filename pattern `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md`.
 
-### 6. Maintain the Workspace
+### 7. Maintain the Workspace
 
 - Audit the structure before cleanup or reorganization work with `deno run --config deno-scripts/deno.json --no-prompt --allow-read=<repo-root> deno-scripts/audit_dev_notes.ts --repo-root <repo-root>`.
 - Propose moves, deletions, renames, and consolidations before making them.
@@ -101,6 +118,7 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - Use explicit filenames that make the note's topic obvious.
 - When a timestamp is part of a filename or note entry, use UTC `YYYY-MM-DD-HH-MM`.
 - Reserve `current.md` for the current private WIP checkpoint and `eos-YYYY-MM-DD-HH-MM.md` for end-of-session WIP snapshots.
+- Use `topic.think.md` for thinkballs.
 - Use `YYYY-MM-DD-slug/` for task-specific wip dirs under `dev-notes/private/wip/`.
 - Use `NNNN-explicit-kebab-case-title-YYYY-MM-DD-HH-MM.md` for ADR drafts in `adrds/`.
 - Prefer stable notes that accumulate useful context over disposable one-off dumps, except in `private/wip/` where short-lived WIP files are expected.
@@ -117,6 +135,7 @@ Use this skill to keep repo-scoped development notes organized, lightweight, and
 - `references/deno-runtime.md`: Deno runtime requirements, official install sources, and permission expectations for the helper scripts.
 - `references/dev-notes-layout.md`: Canonical directory contract, privacy rules, and `private/wip/` conventions.
 - `references/persistence-workflows.md`: Practical save, maintenance, and session-continuity rules.
+- `references/thinkballs.md`: Thinkball purpose, naming, lifecycle, and recommended structure.
 - `references/adr-workflow.md`: Skill-specific ADR rules for prompting, naming, and draft creation.
 - `references/adr-template.md`: Draft ADR template used by the helper script.
 
